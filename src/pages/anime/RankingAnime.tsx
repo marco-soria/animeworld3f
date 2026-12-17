@@ -27,21 +27,18 @@ const RankingAnime = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const handleSynopsisClick = (synopsis: string, title: string): void => {
-    const cleanedSynopsis = JSON.stringify(synopsis)
-      .replace(/\\"/g, '"')
-      .replace(/\\n/g, "<br>");
-    setSelectedSynopsis(cleanedSynopsis);
+    setSelectedSynopsis(synopsis ?? "");
     setSelectedTitle(title);
     setIsModalOpen(true);
   };
 
   useEffect(() => {
-    const url = "https://api.jikan.moe/v4/top/anime";
+    const url = "https://api.tenrai.org/v1/top/anime";
     const targetTop = 12;
 
     const getAnime = async () => {
       try {
-        // Jikan puede devolver ranks desordenados o con huecos en lotes pequeños.
+        // La API puede devolver ranks desordenados o con huecos en lotes pequeños.
         const response = await fetch(`${url}?limit=25`);
         const data = await response.json();
 
@@ -155,7 +152,7 @@ const RankingAnime = () => {
               </div>
               <div className="modal-body">
                 {/* Mostrar la sinopsis formateada */}
-                <p dangerouslySetInnerHTML={{ __html: selectedSynopsis }}></p>
+                <p style={{ whiteSpace: "pre-line" }}>{selectedSynopsis}</p>
               </div>
               <div className="modal-footer">
                 <button

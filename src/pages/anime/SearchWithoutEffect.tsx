@@ -24,7 +24,7 @@ const SearchAnime = () => {
   const [selectedTitle, setSelectedTitle] = useState<string>("");
 
   const searchAnime = async (query: string): Promise<void> => {
-    const url = `https://api.jikan.moe/v4/anime?q=${query}&limit=12`;
+    const url = `https://api.tenrai.org/v1/anime?q=${encodeURIComponent(query)}&limit=12`;
     try {
       const response = await fetch(url);
       const data = await response.json();
@@ -47,19 +47,12 @@ const SearchAnime = () => {
   };
 
   const handleSynopsisClick = (synopsis: string, title: string): void => {
-    const cleanedSynopsis = synopsis
-      .replace(/\\"/g, '"')
-      .replace(/\\n/g, "<br>");
-    setSelectedSynopsis(cleanedSynopsis);
+    setSelectedSynopsis(synopsis ?? "");
     setSelectedTitle(title);
   };
 
   const renderSearchResults = () => {
     return searchResults.map((result, index) => {
-      const synopsisString = JSON.stringify(result.synopsis)
-        .replace(/\\"/g, '"')
-        .replace(/'/g, "&apos;")
-        .replace(/"/g, "&quot;");
       return (
         <div className="col-md-3 mt-3 g-2" key={index}>
           <div className="card formbg">
@@ -95,7 +88,7 @@ const SearchAnime = () => {
                 data-bs-toggle="modal"
                 data-bs-target="#synopsisModal"
                 onClick={() =>
-                  handleSynopsisClick(synopsisString, result.title)
+                  handleSynopsisClick(result.synopsis, result.title)
                 }
               >
                 Synopsis
@@ -156,7 +149,7 @@ const SearchAnime = () => {
               ></button>
             </div>
             <div className="modal-body">
-              <p dangerouslySetInnerHTML={{ __html: selectedSynopsis }}></p>
+              <p style={{ whiteSpace: "pre-line" }}>{selectedSynopsis}</p>
             </div>
             <div className="modal-footer">
               <button
