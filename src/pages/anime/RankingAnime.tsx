@@ -36,12 +36,12 @@ const RankingAnime = () => {
   };
 
   useEffect(() => {
-    const url = "https://api.jikan.moe/v4/top/anime";
+    const url = "https://api.tenrai.org/v1/top/anime";
     const targetTop = 12;
 
     const getAnime = async () => {
       try {
-        // Jikan puede devolver ranks desordenados o con huecos en lotes pequeños.
+        // La API puede devolver ranks desordenados o con huecos en lotes pequeños.
         const response = await fetch(`${url}?limit=25`);
         const data = await response.json();
 

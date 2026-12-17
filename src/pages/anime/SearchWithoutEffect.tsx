@@ -24,7 +24,7 @@ const SearchAnime = () => {
   const [selectedTitle, setSelectedTitle] = useState<string>("");
 
   const searchAnime = async (query: string): Promise<void> => {
-    const url = `https://api.jikan.moe/v4/anime?q=${query}&limit=12`;
+    const url = `https://api.tenrai.org/v1/anime?q=${query}&limit=12`;
     try {
       const response = await fetch(url);
       const data = await response.json();
