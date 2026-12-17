@@ -27,10 +27,7 @@ const RankingAnime = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const handleSynopsisClick = (synopsis: string, title: string): void => {
-    const cleanedSynopsis = JSON.stringify(synopsis)
-      .replace(/\\"/g, '"')
-      .replace(/\\n/g, "<br>");
-    setSelectedSynopsis(cleanedSynopsis);
+    setSelectedSynopsis(synopsis ?? "");
     setSelectedTitle(title);
     setIsModalOpen(true);
   };
@@ -155,7 +152,7 @@ const RankingAnime = () => {
               </div>
               <div className="modal-body">
                 {/* Mostrar la sinopsis formateada */}
-                <p dangerouslySetInnerHTML={{ __html: selectedSynopsis }}></p>
+                <p style={{ whiteSpace: "pre-line" }}>{selectedSynopsis}</p>
               </div>
               <div className="modal-footer">
                 <button
